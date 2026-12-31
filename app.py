@@ -224,8 +224,8 @@ def roll_dice(display):
         draw_dice(display, result, True)
         time.sleep_ms(delay)
 
-    # Final value is selected independently and displayed as the result.
-    result = random.randint(1, 6)
+    # Keep the last animated value as the final result so the dice
+    # does not visibly jump to a different number after slowing down.
     draw_dice(display, result, False)
     print("Dice result:", result)
     return result
